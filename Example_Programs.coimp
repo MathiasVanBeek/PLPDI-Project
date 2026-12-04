@@ -1,0 +1,77 @@
+CoRoutine Addition {
+    accept [a, b];
+    while true do {
+        yield a + b accept [a, b]
+    }
+}
+
+CoRoutine Half {
+    accept [x];
+    while true do {
+        counter := 0;
+        while 1<x do {
+            x := x - 2;
+            counter := counter + 1
+        };
+        yield counter accept [x]
+    }
+}
+
+CoRoutine Factorial {
+    accept [x];
+    while true do {
+        if x==0 then {
+            yield 1 accept [x]
+        } else {
+            counter := 1;
+            while 1<x do {
+                counter := counter * x;
+                x := x - 1
+            };
+            yield counter accept [x]
+        }
+    }
+}
+
+CoRoutine Fibonacci {
+    accept [x];
+    while true do {
+        if x<2 then {
+            if x==1 then{
+                yield 1 accept [x]
+            }else{
+                yield 0 accept [x]
+            }
+        } else {
+            counter := 1;
+            a := 0;
+            b := 1;
+            while counter<x do {
+                temp := b;
+                b := a + b;
+                a := temp;
+                counter := counter + 1
+            };
+            yield b accept [x]
+        }
+    }
+}
+
+adder := construct Addition;
+enter adder(1,2) into result1;
+enter adder(6,20) into result2;
+
+halfer := construct Half;
+enter halfer(8) into result3;
+enter halfer(1) into result4;
+
+factorial := construct Factorial;
+enter factorial(5) into result5;
+enter factorial(0) into result6;
+enter factorial(1) into result7;
+
+fib := construct Fibonacci;
+enter fib(0) into result8;
+enter fib(1) into result9;
+enter fib(2) into resulta;
+enter fib(8) into resultb
