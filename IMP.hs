@@ -3,8 +3,7 @@ import Data.Data (Data)
 
 type Numb = Integer
 
-newtype Loc = Loc Integer 
-    deriving (Eq, Show, Data)
+type Loc = String
 
 data AExp =
     ANum Numb |

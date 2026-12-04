@@ -1,0 +1,40 @@
+-- Example CoIMP program: generators, function-like coroutine frames, and nesting.
+
+CoRoutine Range {
+    accept [current, limit, step];
+    while current < limit do {
+        yield current accept [];
+        current := current + step
+    };
+    yield -1
+}
+
+CoRoutine Add {
+    accept [a, b];
+    while true do {
+        yield a + b accept [a, b]
+    }
+}
+
+CoRoutine Child {
+    accept [a];
+    yield a + 2
+}
+
+CoRoutine Parent {
+    accept [x];
+    child := construct Child;
+    enter child(x) into y;
+    yield y + 1
+}
+
+g := construct Range;
+enter g(2, 8, 2) into first;
+enter g() into second;
+enter g() into third;
+enter g() into finishedValue;
+adder := construct Add;
+enter adder(2, 3) into sum1;
+enter adder(10, 7) into sum2;
+parent := construct Parent;
+enter parent(5) into nestedResult
